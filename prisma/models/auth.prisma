@@ -1,0 +1,20 @@
+// /prisma/models/auth.prisma
+enum UserStatus{
+    active
+    suspended
+    pending
+}
+
+model User {
+    id            BigInt    @id @default(autoincrement())
+    uuid          String    @unique @db.Char(36)
+    name          String?   @db.VarChar(100)
+    password      String?    @db.VarChar(255)
+    email         String?   @unique @db.VarChar(150)
+    emailVerified DateTime?
+    status        UserStatus  @default(active)
+    avatar        String?  @db.VarChar(100)
+    createdAt     DateTime  @default(now())
+    updatedAt     DateTime  @updatedAt
+    deletedAt     DateTime?  
+}

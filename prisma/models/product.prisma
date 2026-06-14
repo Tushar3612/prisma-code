@@ -1,0 +1,18 @@
+enum StockStatus{
+    inStock
+    outOfStock
+}
+
+model Product {
+    id            BigInt      @id @default(autoincrement())
+    uuid          String      @unique @db.Char(36)
+    product_name  String?     @db.VarChar(100)
+    product_qty   Int 
+    product_desc  Json
+    price         Decimal      @db.Decimal(10, 2)
+    status        StockStatus  @default(inStock)
+    product_img   String?      @db.VarChar(100)
+    createdAt     DateTime     @default(now())
+    updatedAt     DateTime     @updatedAt
+    deletedAt     DateTime?  
+}
